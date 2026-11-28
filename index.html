@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooper Pairs: Electron Pairs Gliding Through the Lattice</title>
+<meta name="sim-topic" content="Cooper Pairs: Electron Pairs Gliding Through the Lattice">
+<meta name="sim-unit" content="Unit 5 - Magnetic Properties">
+<meta name="sim-student" content="VEDHA VIKASHINI D">
+<meta name="sim-reg" content="715526106164">
+<meta name="sim-type" content="visual">
+<meta name="description" content="An electron distorts the lattice and attracts a partner, forming a pair that glides without resistance below the critical temperature.">
+<style>
+:root{--bg:#e9f1ed;--surface:#ffffff;--surface2:#f1f7f4;--border:#cddfd6;--text:#0f2620;--muted:#4d695e;--green:#0b6b54;--green2:#12926f;--green-soft:#dcf0e8;--on-green:#ffffff;--orange:#ee6a0c;--orange-ink:#b34700;--orange-soft:rgba(238,106,12,.15);--wave:#0b7a5e;--env:#7a948a;--grid:#e0ebe5;--axis:#9bb3a9;--hdr1:#063a30;--hdr2:#0d6b54}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06110e;--surface:#0d1d18;--surface2:#112821;--border:#1f3a30;--text:#e4f3ed;--muted:#8fb0a3;--green:#35d6a0;--green2:#1fae80;--green-soft:#10352a;--on-green:#04140e;--orange:#ff9242;--orange-ink:#ffac6c;--orange-soft:rgba(255,146,66,.17);--wave:#4fe3b0;--env:#6f8f83;--grid:#173026;--axis:#4a6a5e;--hdr1:#05211a;--hdr2:#0b3d30}}
+:root[data-theme="dark"]{--bg:#06110e;--surface:#0d1d18;--surface2:#112821;--border:#1f3a30;--text:#e4f3ed;--muted:#8fb0a3;--green:#35d6a0;--green2:#1fae80;--green-soft:#10352a;--on-green:#04140e;--orange:#ff9242;--orange-ink:#ffac6c;--orange-soft:rgba(255,146,66,.17);--wave:#4fe3b0;--env:#6f8f83;--grid:#173026;--axis:#4a6a5e;--hdr1:#05211a;--hdr2:#0b3d30}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+header{background:linear-gradient(110deg,var(--hdr1),var(--hdr2));color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+header svg{width:34px;height:34px;flex:none}
+.ttl{flex:1;min-width:200px}
+h1{font-size:18px;margin:0;line-height:1.2}
+.sub{font-size:12px;opacity:.85}
+.chip{background:var(--orange);color:#fff;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+button,select{font:inherit;color:var(--text)}
+.btn{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--green)}
+.btn.pri{background:var(--green);color:var(--on-green);border-color:var(--green)}
+header .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+#ctl{background:var(--surface);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:2px;min-width:150px;flex:1 1 150px}
+.f label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.f label b{color:var(--orange-ink)}
+input[type=range]{width:100%;accent-color:var(--orange);height:24px}
+select{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px;min-height:36px}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+#tabs{display:none;gap:6px;padding:8px 14px 0}
+#tabs button{flex:1;min-height:44px;border:1px solid var(--border);background:var(--surface);border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
+#tabs button[aria-selected=true]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+main{flex:1;min-height:0;padding:10px 14px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:auto}
+.card[hidden]{display:none}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin:0 0 6px}
+#cVis{grid-column:span 8}#cRead{grid-column:span 4}#cAbs,#cEq,#cCh{grid-column:span 4}
+body[data-mode=all] main{grid-template-rows:1fr 1fr}
+body[data-mode=two] main,body[data-mode=three] main{overflow:auto;align-content:start}
+body[data-mode=two] #cCh{grid-column:span 12;min-height:300px}
+body[data-mode=two] #cAbs,body[data-mode=two] #cEq{grid-column:span 6}
+body[data-mode=two] #cVis,body[data-mode=three] #cVis{min-height:520px}
+body[data-mode=three] .card{grid-column:span 12}
+body[data-mode=three] #cCh{min-height:300px}
+body[data-mode=two] #tabs,body[data-mode=three] #tabs{display:flex}
+#vis{flex:1;display:flex;flex-direction:column;gap:6px;min-height:0}
+#sw{height:46px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;transition:background .2s,box-shadow .2s;flex:none;color:var(--muted);background:var(--surface2)}
+.cw{position:relative;min-height:80px;flex:1}
+.cw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#liw{flex:1.5;touch-action:none}
+.cap{font-size:11px;color:var(--muted)}
+.hero{background:var(--green-soft);border-radius:10px;padding:8px 12px;border:1px solid var(--border)}
+.hero small{color:var(--muted);display:block}
+.hero b{font-size:30px;color:var(--green);line-height:1.1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.tile{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:5px 9px}
+.tile small{display:block;color:var(--muted);font-size:11px}
+.tile b{font-size:15px}
+#badge{display:inline-block;border-radius:99px;padding:3px 12px;font-weight:700;font-size:12px;background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+#badge.on{background:var(--orange-soft);color:var(--orange-ink);border-color:var(--orange)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.try{background:var(--orange-soft);color:var(--orange-ink);border:1px solid var(--orange);border-radius:99px;padding:5px 11px;cursor:pointer;font-size:12px;min-height:32px}
+.abs p{margin:0 0 6px}
+.abs ol{margin:0 0 8px;padding-left:20px}
+.abs li{margin-bottom:3px}
+.uc{display:flex;gap:6px;flex-wrap:wrap}
+.uc span{background:var(--green-soft);color:var(--green);border-radius:99px;padding:3px 10px;font-size:12px}
+.eqs{display:flex;flex-direction:column;gap:6px}
+.eq{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eq.hl{border-color:var(--orange);background:var(--orange-soft)}
+.eq small{font-size:11px;color:var(--muted);margin-left:auto}
+math .res{color:var(--orange-ink);font-weight:700}
+.tg{margin-bottom:6px}
+footer{background:var(--surface);border-top:1px solid var(--border);text-align:center;padding:5px 10px;font-size:12px;color:var(--muted)}
+#sw{position:relative;overflow:hidden;height:min(13vh,104px);min-height:60px}
+#sw canvas{position:absolute;inset:0;width:100%;height:100%}
+#swt{position:absolute;left:8px;bottom:4px;font-size:11px;font-weight:700;color:var(--text);background:var(--surface);border-radius:99px;padding:1px 9px;opacity:.92}
+header{background-size:200% 100%;animation:shift 14s ease-in-out infinite alternate}
+@keyframes shift{to{background-position:100% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(1.1)}}
+.card{transition:box-shadow .25s,border-color .25s}
+#cRead{animation-delay:.06s}#cAbs{animation-delay:.12s}#cEq{animation-delay:.18s}#cCh{animation-delay:.24s}
+.card:hover{box-shadow:0 6px 18px var(--green-soft);border-color:var(--green2)}
+.btn,.try{transition:transform .12s,background .2s,border-color .2s}
+.btn:active,.try:active{transform:scale(.95)}.try:hover{transform:translateY(-2px)}
+.hero b{display:inline-block}.hero.pulse b{animation:pop .4s}
+.tile,.eq,#badge{transition:background .3s,border-color .3s,color .3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1099px){
+ .btn,select,.try{min-height:44px}
+ #ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .f{min-width:0}.grp{grid-column:1/-1}
+ input[type=range]{height:44px}
+ .hero b{font-size:26px}
+}
+@media(max-width:420px){#ctl{padding:6px 8px}h1{font-size:15px}.tiles{grid-template-columns:1fr 1fr}.eq{font-size:15px}}
+
+.tile b{display:inline-block}.cw canvas{touch-action:none}
+
+/* ===== Mobile / tablet fixes (<=1099px): page scrolls normally, nothing is clipped ===== */
+@media(max-width:1099px){
+ html{height:auto;overflow-x:hidden;-webkit-text-size-adjust:100%}
+ body,body[data-mode]{height:auto;min-height:100vh;min-height:100dvh;overflow:visible;max-width:100%}
+ header{padding:8px 12px;gap:8px 10px}
+ header svg{width:30px;height:30px}
+ .ttl{flex:1 1 180px;min-width:0}
+ header .chip{margin-left:40px}
+ header .btn{margin-left:auto;min-height:40px}
+ h1{font-size:16px;overflow-wrap:anywhere}
+ .sub{font-size:11px}
+ .chip{white-space:normal;font-size:11px}
+ select{font-size:16px;max-width:100%;width:100%}
+ #ctl{padding:8px 10px;gap:8px}
+ .f{min-width:0}
+ .f label{flex-wrap:wrap;gap:0 6px}
+ .grp{gap:6px}
+ .grp .btn{flex:1 1 auto}
+ input[type=range]{height:36px;margin:0}
+ #tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 10px 0;gap:4px}
+ #tabs button{min-height:44px;font-size:13px;padding:4px 6px;min-width:0}
+ main,body[data-mode] main{flex:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow:visible;padding:8px 10px;gap:10px;align-content:start}
+ body[data-mode] .card,body[data-mode] #cVis,body[data-mode] #cRead,body[data-mode] #cAbs,body[data-mode] #cEq,body[data-mode] #cCh{grid-column:1/-1!important;overflow:visible;min-width:0;max-width:100%}
+ body[data-mode] #cVis,body[data-mode] #cCh{min-height:0}
+ .card:hover{box-shadow:none}
+ .hero b{font-size:24px}
+ .tile b{font-size:14px;overflow-wrap:anywhere}
+ .eq{overflow-x:auto;max-width:100%}
+ .eq small{margin-left:0}
+ .chips .try,.uc span{flex:0 1 auto}
+ footer{padding:8px 10px}
+}
+@media(max-width:359px){#ctl{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.tile[style]{grid-column:auto!important}}
+@media(max-width:1099px) and (orientation:landscape) and (max-height:500px){
+ body[data-mode] #cVis{min-height:0}
+}
+@media(max-width:1099px){
+ #vis{flex:none;height:clamp(240px,62vw,440px);min-height:0}
+ #cCh .cw{flex:none;height:clamp(200px,55vw,300px)}
+ /* canvases must not trap vertical swipes, so the page can scroll over them */
+ .cw canvas,#vis canvas{touch-action:pan-y}
+ #sw{height:60px}
+}
+</style>
+</head>
+<body data-mode="all">
+<header>
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="rgba(255,255,255,.15)"/><circle cx="14" cy="20" r="5" fill="#fff"/><circle cx="27" cy="20" r="5" fill="#ff9242"/><path d="M19 20h3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+<div class="ttl"><h1>Cooper Pairs: Electron Pairs Gliding Through the Lattice</h1><div class="sub">Physics for Electrical Engineering | 25PH103 | Interactive simulation</div></div>
+<span class="chip">Unit 5 - Magnetic Properties</span>
+<button class="btn" id="theme" aria-label="Toggle light or dark theme">Theme</button>
+</header>
+<section id="ctl" aria-label="Controls">
+<div class="f"><label for="T">Temperature T <b id="Tv"></b></label><input type="range" id="T" min="2" max="150" step="1"></div>
+<div class="f"><label for="I">Drive current <b id="Iv"></b></label><input type="range" id="I" min="0" max="100" step="1"></div>
+<div class="f"><label for="k">Lattice stiffness <b id="kv"></b></label><input type="range" id="k" min="0.5" max="2" step="0.05"></div>
+<div class="f"><label for="Tc"><span>Critical temp. T<sub>c</sub></span> <b id="Tcv"></b></label><input type="range" id="Tc" min="20" max="150" step="1"></div>
+<div class="grp seg"><button class="btn" id="hl" aria-pressed="true">Pair highlight: On</button></div>
+<div class="grp" role="group" aria-label="Presets"><button class="btn" data-p="0">Cold superconductor</button><button class="btn" data-p="1">Near T<sub>c</sub></button><button class="btn" data-p="2">Normal metal</button></div>
+<div class="grp"><button class="btn pri" id="play" aria-pressed="true">Pause</button><button class="btn" id="reset">Reset</button></div>
+</section>
+<div id="tabs" role="tablist"></div>
+<main>
+<section class="card" id="cVis" data-t="sim"><h2>Visual: ions, electrons and Cooper pairs</h2><div class="cw" id="vis"></div><div class="cap">Orange = positive ions. Green = electrons. Linked dots = Cooper pairs. Ions lean toward passing electrons.</div></section>
+<section class="card" id="cRead" data-t="sim"><h2>Readouts</h2>
+<div class="hero" aria-live="polite" aria-atomic="true"><small>Energy gap &Delta;(T)</small><b id="rD"></b></div>
+<div class="tiles">
+<div class="tile"><small>&Delta;(0)</small><b id="r0"></b></div>
+<div class="tile"><small>T / T<sub>c</sub></small><b id="rR"></b></div>
+<div class="tile"><small>Fraction paired</small><b id="rF"></b></div>
+<div class="tile"><small>Coherence length &xi;</small><b id="rX"></b></div>
+<div class="tile" style="grid-column:span 2"><small>Resistance state</small><b id="rS"></b></div></div>
+<div><span id="badge"></span></div>
+<div class="chips" role="group" aria-label="Try these"><button class="try" data-t="0">Cool to 20 K</button><button class="try" data-t="1">Heat above T<sub>c</sub></button><button class="try" data-t="2">Stiffest lattice</button></div></section>
+<section class="card abs" id="cAbs" data-t="abs"><h2>Abstract</h2>
+<p>A <b>Cooper pair</b> is two electrons bound by phonon-mediated attraction: one electron distorts the positive lattice and the passing distortion pulls in a partner. Below the critical temperature T<sub>c</sub> these pairs condense into one state, open an energy gap &Delta;, and glide through the lattice without scattering.</p>
+<ol><li>A moving electron distorts the positive ions, attracting a second electron.</li><li>Pairs open an energy gap &Delta; that shrinks to zero at T<sub>c</sub>.</li><li>Paired electrons cannot scatter easily, so resistance drops to exactly zero.</li></ol>
+<div class="uc"><span>MRI magnets</span><span>Maglev trains</span><span>Power cables</span><span>SQUID sensors</span><span>Particle accelerators</span></div></section>
+<section class="card" id="cEq" data-t="eq"><h2>Equations</h2>
+<div class="grp tg seg" role="group" aria-label="Equation view"><button class="btn" id="tF" aria-pressed="true">Formulas</button><button class="btn" id="tV" aria-pressed="false">With your values</button></div>
+<div class="eqs" id="eqs"></div>
+<div class="cap" style="margin-top:6px">&Delta; energy gap, k<sub>B</sub> Boltzmann constant, T<sub>c</sub> critical temperature, &xi; coherence length, &hbar; reduced Planck constant, v<sub>F</sub> Fermi velocity (2&times;10<sup>5</sup> m/s).</div></section>
+<section class="card" id="cCh" data-t="sim"><h2>BCS gap &Delta;(T)</h2><div class="cw" style="min-height:120px"><canvas id="c2" role="img" aria-label="BCS energy gap versus temperature"></canvas></div></section>
+</main>
+<footer>Made by VEDHA VIKASHINI D (715526106164) with Claude | ECE-C | Physics for Electrical Engineering</footer>
+<script>
+(function(){
+"use strict";
+var KB=8.617333e-5,HB=6.582119e-16,VF=2e5,NX=18,NY=8,N=24,LX=NX;
+var root=document.documentElement,$=function(i){return document.getElementById(i)};
+var rm=matchMedia("(prefers-reduced-motion: reduce)"),A=window.anime,T3=window.THREE;
+var DEF={T:40,I:40,k:1,Tc:90},S={T:40,I:40,k:1,Tc:90,hl:true,play:!rm.matches},disp={d:0},prevReg="",col={};
+function clamp(v,a,b){v=+v;if(!isFinite(v))v=a;return Math.min(b,Math.max(a,v))}
+function f(x,d){return isFinite(x)?x.toFixed(d):"0"}
+function cv(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+function ok(){return !!A&&!rm.matches}
+function d0(){return 1.76*KB*S.Tc*1000}
+function gap(){return S.T>=S.Tc?0:d0()*Math.tanh(1.74*Math.sqrt(S.Tc/S.T-1))}
+function frac(){return d0()>0?clamp(gap()/d0(),0,1):0}
+function xi(){var g=gap();return g>0?HB*VF/(Math.PI*g/1000)*1e9:Infinity}
+function wr(d){return((d+LX/2)%LX+LX)%LX-LX/2}
+function goto(o){if(ok()){A.remove(S);var p={targets:S,duration:700,easing:"easeOutCubic",update:update};for(var k in o)p[k]=o[k];A(p)}else{for(var k in o)S[k]=o[k];update()}}
+function pulse(e){if(ok())A({targets:e,scale:[.93,1],duration:300,easing:"easeOutBack"})}
+
+/* simulation */
+var ex=[],ey=[],evx=[],evy=[],rows=[],ox=new Float32Array(NX*NY),oy=new Float32Array(NX*NY),ph=[],tm=0;
+for(var i=0;i<N;i++){var k=i>>1;rows[k]=(k%(NY-1))+.5;ex[i]=Math.random()*NX;ey[i]=rows[k];evx[i]=evy[i]=0}
+for(i=0;i<NX*NY;i++)ph[i]=Math.random()*6.283;
+function pairs(){return Math.round(frac()*N/2)}
+function step(dt){tm+=dt;var m=pairs(),d=clamp(.6+.5*xi(),1,4),v0=.5+4*S.I/100,i,j;
+for(i=0;i<N;i++){
+ if(i<2*m){var k=i>>1;
+  if(i%2===0){ex[i]+=v0*dt;ey[i]+=(rows[k]-ey[i])*Math.min(1,5*dt)}
+  else{ex[i]+=wr(ex[i-1]-d-ex[i])*Math.min(1,6*dt);ey[i]+=(ey[i-1]-ey[i])*Math.min(1,6*dt)}
+ }else{
+  if(Math.random()<(2+6*S.T/150)*dt){var a=Math.random()*6.283,s=.4+1.6*Math.sqrt(S.T/150);evx[i]=Math.cos(a)*s;evy[i]=Math.sin(a)*s}
+  ex[i]+=(evx[i]+v0*.3)*dt;ey[i]+=evy[i]*dt;
+  if(ey[i]<.3){ey[i]=.3;evy[i]=Math.abs(evy[i])}if(ey[i]>NY-1.3){ey[i]=NY-1.3;evy[i]=-Math.abs(evy[i])}
+ }
+ ex[i]=((ex[i]%LX)+LX)%LX}
+var aT=.035+.1*Math.sqrt(S.T/150),rate=Math.min(1,8*S.k*dt);
+for(var iy=0;iy<NY;iy++)for(var ix=0;ix<NX;ix++){var id=ix+NX*iy,tx=aT*Math.sin(tm*7+ph[id]),ty=aT*Math.cos(tm*6.3+ph[id]*1.3);
+ for(j=0;j<N;j++){var pd=j<2*m,dx=wr(ix-(ex[j]-(pd?.6:.1))),dy=iy-ey[j],g=Math.exp(-(dx*dx+dy*dy)/1.28);if(g<.01)continue;
+  var pl=.46/S.k*(pd?1:.35)*g;tx-=dx*pl;ty-=dy*pl;
+  if(!pd){var b=.12*S.I/100*g;tx+=b*Math.sin(tm*17+ph[id]);ty+=b*Math.cos(tm*15+ph[id])}}
+ tx=clamp(tx,-.45,.45);ty=clamp(ty,-.45,.45);ox[id]+=(tx-ox[id])*rate;oy[id]+=(ty-oy[id])*rate}}
+function fpos(k){var l=2*k,fo=l+1,dd=wr(ex[l]-ex[fo]);return{lx:ex[l],fx:ex[l]-dd,y:ey[l],dd:dd}}
+
+/* renderers */
+var gl=null,c2d=null,vis=$("vis");
+function glow(c,ring){var cn=document.createElement("canvas");cn.width=cn.height=64;var x=cn.getContext("2d");x.fillStyle=c;x.strokeStyle=c;
+if(ring){x.lineWidth=4;x.beginPath();x.arc(32,32,24,0,7);x.stroke()}else{[[30,.12],[20,.3],[11,1]].forEach(function(a){x.globalAlpha=a[1];x.beginPath();x.arc(32,32,a[0],0,7);x.fill()})}
+var t=new T3.CanvasTexture(cn);return t}
+function init3(){try{if(!T3)return null;
+var r=new T3.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));vis.appendChild(r.domElement);
+var sc=new T3.Scene(),cam=new T3.PerspectiveCamera(40,1,.1,100),grp=new T3.Group();sc.add(grp);
+var im=new T3.MeshBasicMaterial({transparent:true,opacity:.9}),ions=new T3.InstancedMesh(new T3.SphereGeometry(.17,12,10),im,NX*NY*2),
+lm=new T3.MeshBasicMaterial({transparent:true,opacity:.9}),links=new T3.InstancedMesh(new T3.BoxGeometry(1,.07,.07),lm,N/2),
+sm=new T3.SpriteMaterial({transparent:true,depthWrite:false}),hm=new T3.SpriteMaterial({transparent:true,depthWrite:false}),es=[],hs=[];
+grp.add(ions);grp.add(links);
+for(var i=0;i<N;i++){var s=new T3.Sprite(sm);s.scale.set(.95,.95,1);grp.add(s);es.push(s);var h=new T3.Sprite(hm);h.scale.set(1.5,1.5,1);grp.add(h);hs.push(h)}
+var du=new T3.Object3D(),W=10,H=10;
+function fit(){var t=Math.tan(20*Math.PI/180),d=Math.max((NY/2+1)/t,(NX/2+1)/(t*cam.aspect))*1.1;cam.position.set(0,-d*.1,d);cam.lookAt(0,0,0)}
+new ResizeObserver(function(){var b=vis.getBoundingClientRect();W=Math.max(10,b.width);H=Math.max(10,b.height);r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();fit()}).observe(vis);
+return{theme:function(){im.color.set(col.ion);lm.color.set(col.link);if(sm.map)sm.map.dispose();if(hm.map)hm.map.dispose();sm.map=glow(col.el);hm.map=glow(col.ion,true);sm.needsUpdate=hm.needsUpdate=true},
+draw:function(t){grp.rotation.x=.12;grp.rotation.y=rm.matches?0:Math.sin(t*.3)*.14;var m=pairs(),n=0,cx=(NX-1)/2,cy=(NY-1)/2,iy,ix,i;
+for(iy=0;iy<NY;iy++)for(ix=0;ix<NX;ix++){var id=ix+NX*iy;for(var L=0;L<2;L++){du.position.set(ix-cx+ox[id],iy-cy+oy[id],L?-1.2:0);du.scale.setScalar(L?.7:1);du.updateMatrix();ions.setMatrixAt(id+L*NX*NY,du.matrix)}}
+ions.instanceMatrix.needsUpdate=true;
+for(i=0;i<N;i++){var pd=i<2*m,px=ex[i],py=ey[i];if(pd&&i%2){var q=fpos(i>>1);px=q.fx}
+es[i].position.set(px-cx,py-cy,.3);hs[i].visible=pd&&S.hl;hs[i].position.copy(es[i].position)}
+for(var k=0;k<N/2;k++){du.rotation.set(0,0,0);if(k<m&&S.hl){var p=fpos(k),dd=Math.abs(p.dd);du.position.set((p.lx+p.fx)/2-cx,p.y-cy,.3);du.scale.set(Math.max(.01,dd),1,1)}else{du.position.set(0,0,-50);du.scale.set(.001,.001,.001)}du.updateMatrix();links.setMatrixAt(k,du.matrix)}
+du.scale.setScalar(1);links.instanceMatrix.needsUpdate=true;r.render(sc,cam)}}}catch(e){return null}}
+function init2(){var c=document.createElement("canvas");vis.appendChild(c);var W=10,H=10,D=1;
+new ResizeObserver(function(){var b=vis.getBoundingClientRect();D=window.devicePixelRatio||1;W=Math.max(10,b.width);H=Math.max(10,b.height);c.width=W*D;c.height=H*D}).observe(vis);
+return{theme:function(){},draw:function(){var x=c.getContext("2d");x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+var u=Math.min(W/(NX+1),H/(NY+1)),m=pairs();function X(a){return W/2+(a-(NX-1)/2)*u}function Y(b){return H/2+(b-(NY-1)/2)*u}
+x.fillStyle=col.ion;x.globalAlpha=.9;for(var iy=0;iy<NY;iy++)for(var ix=0;ix<NX;ix++){var id=ix+NX*iy;x.beginPath();x.arc(X(ix+ox[id]),Y(iy+oy[id]),u*.17,0,7);x.fill()}x.globalAlpha=1;
+for(var i=0;i<N;i++){var pd=i<2*m,px=ex[i];if(pd&&i%2)px=fpos(i>>1).fx;
+ if(pd&&S.hl){x.strokeStyle=col.ion;x.lineWidth=2;x.beginPath();x.arc(X(px),Y(ey[i]),u*.35,0,7);x.stroke();
+  if(i%2){var p=fpos(i>>1);x.strokeStyle=col.link;x.lineWidth=3;x.beginPath();x.moveTo(X(p.lx),Y(p.y));x.lineTo(X(p.fx),Y(p.y));x.stroke()}}
+ x.shadowColor=col.el;x.shadowBlur=14;x.fillStyle=col.el;x.beginPath();x.arc(X(px),Y(ey[i]),u*.2,0,7);x.fill();x.shadowBlur=0}}}}
+gl=init3()||init2();
+
+/* chart 2 */
+var c2=$("c2"),c2w=10,c2h=10,c2d=1;
+function chart(){var x=c2.getContext("2d"),w=c2w,h=c2h,m={l:40,r:12,t:12,b:28},W=w-m.l-m.r,H=h-m.t-m.b,ym=Math.ceil(d0()*1.1)||1;
+x.setTransform(c2d,0,0,c2d,0,0);x.clearRect(0,0,w,h);
+function X(t){return m.l+t/150*W}function Y(g){return m.t+H-g/ym*H}
+x.strokeStyle=cv("--grid");x.fillStyle=cv("--muted");x.font="11px system-ui";x.lineWidth=1;
+for(var i=0;i<=4;i++){var yy=m.t+H*i/4;x.beginPath();x.moveTo(m.l,yy);x.lineTo(w-m.r,yy);x.stroke();x.textAlign="right";x.fillText(f(ym*(1-i/4),0),m.l-4,yy+4)}
+x.textAlign="center";for(var t=0;t<=150;t+=25)x.fillText(t,X(t),h-m.b+13);
+x.strokeStyle=cv("--axis");x.beginPath();x.moveTo(m.l,m.t);x.lineTo(m.l,m.t+H);x.lineTo(w-m.r,m.t+H);x.stroke();
+x.textAlign="right";x.fillText("T (K)",w-m.r,h-3);x.textAlign="left";x.fillText("Δ (meV)",m.l+4,m.t+9);
+var s=S.Tc;x.strokeStyle=cv("--env");x.setLineDash([4,3]);x.beginPath();x.moveTo(X(s),m.t);x.lineTo(X(s),m.t+H);x.stroke();x.setLineDash([]);x.fillText("T_c",X(s)+3,m.t+22);
+x.strokeStyle=cv("--wave");x.lineWidth=2.5;x.beginPath();var sv=S.T;
+for(var T=2;T<=150;T+=1){S.T=T;var px=X(T),py=Y(gap());T===2?x.moveTo(px,py):x.lineTo(px,py)}S.T=sv;x.stroke();
+var ox2=X(S.T),oy2=Y(gap());x.strokeStyle=cv("--orange");x.lineWidth=1;x.setLineDash([3,3]);x.beginPath();x.moveTo(ox2,m.t+H);x.lineTo(ox2,oy2);x.lineTo(m.l,oy2);x.stroke();x.setLineDash([]);
+x.fillStyle=cv("--orange");x.beginPath();x.arc(ox2,oy2,6,0,7);x.fill()}
+new ResizeObserver(function(){var b=c2.parentNode.getBoundingClientRect();c2d=window.devicePixelRatio||1;c2w=Math.max(10,b.width);c2h=Math.max(10,b.height);c2.width=c2w*c2d;c2.height=c2h*c2d;chart()}).observe(c2.parentNode);
+
+/* equations */
+function eqs(){var v=$("tV").getAttribute("aria-pressed")==="true",g=gap(),sc=S.T<S.Tc,
+R=function(t){return'<mn class="res">'+t+"</mn>"},s=function(a,b){return"<msub><mi>"+a+"</mi><mi>"+b+"</mi></msub>"},n=function(t){return"<mn>"+t+"</mn>"},o=[],D0="<mi>Δ</mi><mo>(</mo><mn>0</mn><mo>)</mo>";
+o.push(["Gap at T = 0",v?D0+"<mo>=</mo>"+n("1.76")+"<mo>×</mo>"+n(f(KB*1000,4))+"<mo>×</mo>"+n(S.Tc)+"<mo>=</mo>"+R(f(d0(),2))+"<mi>meV</mi>":D0+"<mo>=</mo>"+n("1.76")+s("k","B")+s("T","c"),true]);
+var bc="<mi>Δ</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>≈</mo>"+D0+"<mi>tanh</mi><mo>(</mo>"+n("1.74")+"<msqrt><mfrac>"+s("T","c")+"<mi>T</mi></mfrac><mo>−</mo>"+n("1")+"</msqrt><mo>)</mo>";
+o.push(["BCS gap",v?(sc?"<mi>Δ</mi><mo>=</mo>"+n(f(d0(),2))+"<mi>tanh</mi><mo>(</mo>"+n("1.74")+"<msqrt><mfrac>"+n(S.Tc)+n(f(S.T,0))+"</mfrac><mo>−</mo>"+n("1")+"</msqrt><mo>)</mo><mo>=</mo>"+R(f(g,2))+"<mi>meV</mi>":"<mi>T</mi><mo>≥</mo>"+s("T","c")+"<mo>⇒</mo><mi>Δ</mi><mo>=</mo>"+R("0")):bc+"<mo>,</mo><mi>T</mi><mo>&lt;</mo>"+s("T","c"),true]);
+o.push(["Coherence length",v?"<mi>ξ</mi><mo>=</mo><mfrac><mrow>"+n("6.58×10⁻¹⁶")+"<mo>×</mo>"+n("2×10⁵")+"</mrow><mrow><mi>π</mi><mo>×</mo>"+n(f(g/1000,5))+"</mrow></mfrac><mo>=</mo>"+R(sc?f(xi(),2):"∞")+"<mi>nm</mi>":"<mi>ξ</mi><mo>=</mo><mfrac><mrow><mi>ħ</mi>"+s("v","F")+"</mrow><mrow><mi>π</mi><mi>Δ</mi></mrow></mfrac>",sc]);
+o.push(["Fraction paired",v?"<mi>f</mi><mo>≈</mo><mfrac>"+n(f(g,2))+n(f(d0(),2))+"</mfrac><mo>=</mo>"+R(f(frac()*100,0))+"<mo>%</mo>":"<mi>f</mi><mo>≈</mo><mfrac><mrow><mi>Δ</mi><mo>(</mo><mi>T</mi><mo>)</mo></mrow><mrow>"+D0+"</mrow></mfrac>",sc]);
+$("eqs").innerHTML=o.map(function(e){return'<div class="eq'+(e[2]?" hl":"")+'"><math display="inline"><mrow>'+e[1]+"</mrow></math><small>"+e[0]+"</small></div>"}).join("")}
+
+/* update */
+function setT(id,t){var e=$(id);if(e.textContent!==t){e.textContent=t;pulse(e)}}
+function update(){
+S.T=clamp(S.T,2,150);S.I=clamp(S.I,0,100);S.k=clamp(S.k,.5,2);S.Tc=clamp(S.Tc,20,150);
+var g=gap(),sc=S.T<S.Tc,x=xi();
+["T","I","k","Tc"].forEach(function(k){$(k).value=S[k]});
+$("Tv").textContent=f(S.T,0)+" K";$("Iv").textContent=f(S.I,0)+" % of I_c";$("kv").textContent=f(S.k,2)+" (rel.)";$("Tcv").textContent=f(S.Tc,0)+" K";
+if(ok()){A.remove(disp);A({targets:disp,d:g,duration:350,easing:"easeOutQuad",update:function(){$("rD").textContent=f(disp.d,2)+" meV"}})}else{disp.d=g;$("rD").textContent=f(g,2)+" meV"}
+setT("r0",f(d0(),2)+" meV");setT("rR",f(S.T/S.Tc,2));setT("rF",f(frac()*100,0)+" %");setT("rX",sc?f(x,1)+" nm":"no pairs");
+setT("rS",sc?"R = 0 (zero resistance)":"R > 0 (scattering)");
+var reg=!sc?"Normal metal: resistive":(S.I>=99.5?"At critical current":"Superconducting: R = 0"),b=$("badge");
+b.className=sc?"on":"";b.textContent=reg;if(prevReg&&prevReg!==reg)pulse(b);prevReg=reg;
+$("hl").setAttribute("aria-pressed",S.hl);$("hl").textContent="Pair highlight: "+(S.hl?"On":"Off");
+$("play").textContent=S.play?"Pause":"Play";$("play").setAttribute("aria-pressed",S.play);
+eqs();chart()}
+
+/* events */
+["T","I","k","Tc"].forEach(function(k){$(k).addEventListener("input",function(e){if(A)A.remove(S);S[k]=+e.target.value;update()})});
+$("hl").onclick=function(){S.hl=!S.hl;update()};
+$("play").onclick=function(){S.play=!S.play;update()};
+$("reset").onclick=function(){if(A)A.remove(S);S.T=DEF.T;S.I=DEF.I;S.k=DEF.k;S.Tc=DEF.Tc;S.hl=true;S.play=!rm.matches;update()};
+var P=[{T:40,I:40,k:1,Tc:90},{T:85,I:60,k:1,Tc:90},{T:120,I:60,k:1,Tc:90}];
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){goto(P[+b.dataset.p])}});
+document.querySelectorAll(".try").forEach(function(b){b.onclick=function(){var k=+b.dataset.t;goto(k===0?{T:20}:k===1?{T:Math.min(150,S.Tc+15)}:{k:2})}});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".btn,.try");if(b)pulse(b)});
+$("tF").onclick=function(){$("tF").setAttribute("aria-pressed",true);$("tV").setAttribute("aria-pressed",false);eqs()};
+$("tV").onclick=function(){$("tV").setAttribute("aria-pressed",true);$("tF").setAttribute("aria-pressed",false);eqs()};
+
+/* theme */
+function theme(){col={ion:cv("--orange"),el:cv("--green2"),link:cv("--wave")};gl.theme();if(c2w>10)chart()}
+$("theme").onclick=function(){root.setAttribute("data-theme",cv("--bg")==="#06110e"?"light":"dark");theme()};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
+
+/* layout and tabs */
+var mode="all",cur="sim",NAMES={sim:"Simulation",ae:"Abstract & equations",abs:"Abstract",eq:"Equations"};
+function tk(c){var t=c.dataset.t;return mode==="two"&&(t==="abs"||t==="eq")?"ae":t}
+function show(anim){document.querySelectorAll("main .card").forEach(function(c){c.hidden=!(mode==="all"||tk(c)===cur)});
+[].forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.textContent===NAMES[cur])});
+if(anim&&ok())A({targets:"main .card:not([hidden])",opacity:[0,1],translateY:[12,0],duration:350,delay:A.stagger(60),easing:"easeOutQuad"})}
+function layout(){var w=innerWidth,h=innerHeight,nm=w>=1100&&h>=940?"all":(w>=1100?"two":"three");
+if(nm!==mode||!$("tabs").children.length){mode=nm;document.body.dataset.mode=mode;var T=mode==="two"?["sim","ae"]:mode==="three"?["sim","abs","eq"]:[];
+if(T.indexOf(cur)<0)cur="sim";$("tabs").innerHTML="";
+T.forEach(function(t){var b=document.createElement("button");b.textContent=NAMES[t];b.setAttribute("role","tab");b.onclick=function(){cur=t;show(true)};$("tabs").appendChild(b)})}
+show(false)}
+addEventListener("resize",layout);
+
+/* loop */
+var last=0;
+function loop(t){requestAnimationFrame(loop);if(document.hidden){last=0;return}var dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(S.play&&dt)step(dt);gl.draw(t/1000)}
+layout();theme();for(var w0=0;w0<90;w0++)step(1/30);update();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
